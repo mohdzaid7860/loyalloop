@@ -7,6 +7,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { LoyaltyService } from '../../../core/services/loyalty.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { buildAppUrl } from '../../../core/utils/app-url';
 import { getInitials } from '../../../core/utils/formatters';
 import { QrDisplayComponent } from '../../../shared/components/qr-display.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton.component';
@@ -148,7 +149,7 @@ export class QrCodesComponent implements OnInit {
   ) {}
 
   get joinUrl(): string {
-    return this.qrToken ? `${window.location.origin}/join/${this.qrToken.public_token}` : '';
+    return this.qrToken ? buildAppUrl(`/join/${this.qrToken.public_token}`) : '';
   }
 
   get initials(): string {

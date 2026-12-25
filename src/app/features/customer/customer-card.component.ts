@@ -6,6 +6,7 @@ import { CustomerCardView } from '../../core/models/domain.models';
 import { LoyaltyService } from '../../core/services/loyalty.service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import { ToastService } from '../../core/services/toast.service';
+import { buildAppUrl } from '../../core/utils/app-url';
 import { formatDateTime } from '../../core/utils/formatters';
 import { BadgeComponent } from '../../shared/components/badge.component';
 import { BrandLogoComponent } from '../../shared/components/brand-logo.component';
@@ -155,7 +156,7 @@ export class CustomerCardComponent implements OnInit {
   ) {}
 
   get cardUrl(): string {
-    return `${window.location.origin}/card/${this.token}`;
+    return buildAppUrl(`/card/${this.token}`);
   }
 
   async ngOnInit(): Promise<void> {

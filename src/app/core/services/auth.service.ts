@@ -3,6 +3,7 @@ import { Session, User } from '@supabase/supabase-js';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResult, Business, Profile, UserRole } from '../models/domain.models';
+import { buildAppUrl } from '../utils/app-url';
 import { SupabaseService } from './supabase.service';
 
 @Injectable({ providedIn: 'root' })
@@ -267,7 +268,7 @@ export class AuthService {
     }
 
     try {
-      const redirectTo = `${window.location.origin || environment.appUrl}/auth/reset-password`;
+      const redirectTo = buildAppUrl('/auth/reset-password', environment.appUrl);
       const { error } = await this.supabase.client.auth.resetPasswordForEmail(email.trim(), {
         redirectTo
       });

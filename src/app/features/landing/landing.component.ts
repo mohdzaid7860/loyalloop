@@ -5,6 +5,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { CARD_THEMES, CardTheme } from '../../core/models/domain.models';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
+import { buildAppUrl } from '../../core/utils/app-url';
 import { getInitials } from '../../core/utils/formatters';
 import { BrandLogoComponent } from '../../shared/components/brand-logo.component';
 import { LoyaltyCardPreviewComponent } from '../../shared/components/loyalty-card-preview.component';
@@ -456,7 +457,7 @@ export class LandingComponent implements OnInit {
   demoStamps = 3;
   demoTheme: CardTheme = 'indigo_wave';
   themes = CARD_THEMES;
-  sampleQrUrl = `${typeof window !== 'undefined' ? window.location.origin : 'https://loyalloop.app'}/join/DEMO_PREVIEW_TOKEN_0001`;
+  sampleQrUrl = buildAppUrl('/join/DEMO_PREVIEW_TOKEN_0001');
 
   constructor(
     readonly auth: AuthService,

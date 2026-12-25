@@ -13,6 +13,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { LoyaltyService } from '../../../core/services/loyalty.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { buildAppUrl } from '../../../core/utils/app-url';
 import { formatDateTime } from '../../../core/utils/formatters';
 import { BadgeComponent } from '../../../shared/components/badge.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state.component';
@@ -182,7 +183,7 @@ export class CustomerDetailComponent implements OnInit {
   ) {}
 
   get cardUrl(): string {
-    return this.customer?.card_token ? `${window.location.origin}/card/${this.customer.card_token}` : '';
+    return this.customer?.card_token ? buildAppUrl(`/card/${this.customer.card_token}`) : '';
   }
 
   async ngOnInit(): Promise<void> {

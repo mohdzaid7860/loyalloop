@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   appName: 'LoyalLoop',
-  appUrl: 'https://your-loyalloop-domain.com',
+  appUrl: 'https://mohdzaid7860.github.io/loyalloop',
   /**
    * Public Supabase credentials for production.
    * Connected to isolated project: loyalloop (ap-south-1)

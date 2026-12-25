@@ -7,6 +7,7 @@ import { CARD_THEMES, CardTheme } from '../../core/models/domain.models';
 import { AuthService } from '../../core/services/auth.service';
 import { BusinessService } from '../../core/services/business.service';
 import { ToastService } from '../../core/services/toast.service';
+import { buildAppUrl } from '../../core/utils/app-url';
 import { hexColorValidator, mobileValidator } from '../../core/utils/validators';
 import { BrandLogoComponent } from '../../shared/components/brand-logo.component';
 import { LoyaltyCardPreviewComponent } from '../../shared/components/loyalty-card-preview.component';
@@ -428,7 +429,7 @@ export class OnboardingComponent {
       return;
     }
 
-    this.generatedQrUrl = `${window.location.origin}/join/${res.data.registration_qr_token}`;
+    this.generatedQrUrl = buildAppUrl(`/join/${res.data.registration_qr_token}`);
     this.step = 5;
     this.toast.success('Workspace created!', 'Your loyalty program is live.');
   }

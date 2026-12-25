@@ -23,6 +23,7 @@ import {
 } from '../../../core/models/domain.models';
 import { AuthService } from '../../../core/services/auth.service';
 import { LoyaltyService } from '../../../core/services/loyalty.service';
+import { buildAppUrl } from '../../../core/utils/app-url';
 import { formatRelativeTime, getInitials } from '../../../core/utils/formatters';
 import { BadgeComponent } from '../../../shared/components/badge.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state.component';
@@ -255,7 +256,7 @@ export class OverviewComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   get joinUrl(): string {
-    return this.qrToken ? `${window.location.origin}/join/${this.qrToken.public_token}` : '';
+    return this.qrToken ? buildAppUrl(`/join/${this.qrToken.public_token}`) : '';
   }
 
   async ngOnInit(): Promise<void> {
